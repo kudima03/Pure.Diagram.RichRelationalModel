@@ -12,7 +12,8 @@ public sealed record DiagramSeriesRichRelationalModel : IDiagramSeriesRichRelati
             richModel.Id,
             richModel.DiagramId,
             (richModel as IDiagramSeriesRelationalModel).Label,
-            (richModel as IDiagramSeriesRelationalModel).Source
+            (richModel as IDiagramSeriesRelationalModel).Source,
+            (richModel as IDiagramSeriesRelationalModel).Color
         )
     { }
 
@@ -20,13 +21,15 @@ public sealed record DiagramSeriesRichRelationalModel : IDiagramSeriesRichRelati
         IGuid id,
         IGuid diagramId,
         IString label,
-        IString source
+        IString source,
+        IString color
     )
     {
         Id = id;
         DiagramId = diagramId;
         Label = label;
         Source = source;
+        Color = color;
     }
 
     public IGuid Id { get; }
@@ -36,4 +39,6 @@ public sealed record DiagramSeriesRichRelationalModel : IDiagramSeriesRichRelati
     public IString Label { get; }
 
     public IString Source { get; }
+
+    public IString Color { get; }
 }
