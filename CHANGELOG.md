@@ -6,6 +6,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.2.0.0] — 2026-12-17
+
+### Added
+
+- `DiagramSeriesRichRelationalModel.Color` (`IString`): the series color as a
+  hex string `#RRGGBB`. The copy constructor carries it over from the source
+  model.
+
+### Changed
+
+- Dependency on `Pure.Diagram.RichRelationalModel.Abstractions` bumped to
+  `0.1.0-preview.2.0.0`.
+- **Breaking:** the `DiagramSeriesRichRelationalModel` constructor takes a new
+  last parameter `color`; the previous four-parameter constructor is removed.
+
 ## [0.1.0-preview.1.1.0] — 2026-11-11
 
 ### Added
