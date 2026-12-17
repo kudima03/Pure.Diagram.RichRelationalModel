@@ -15,12 +15,14 @@ public sealed class DiagramSeriesRichRelationalModelTests
         IGuid diagramId = new PureGuid(Guid.NewGuid());
         IString label = new PureString(id);
         IString source = new PureString(diagramId);
+        IString color = new PureString("#1A2B3C");
 
         DiagramSeriesRichRelationalModel sut = new DiagramSeriesRichRelationalModel(
             id,
             diagramId,
             label,
-            source
+            source,
+            color
         );
 
         Assert.Equal(id.GuidValue, sut.Id.GuidValue);
@@ -33,12 +35,14 @@ public sealed class DiagramSeriesRichRelationalModelTests
         IGuid diagramId = new PureGuid(Guid.NewGuid());
         IString label = new PureString(id);
         IString source = new PureString(diagramId);
+        IString color = new PureString("#1A2B3C");
 
         DiagramSeriesRichRelationalModel sut = new DiagramSeriesRichRelationalModel(
             id,
             diagramId,
             label,
-            source
+            source,
+            color
         );
 
         Assert.Equal(diagramId.GuidValue, sut.DiagramId.GuidValue);
@@ -51,12 +55,14 @@ public sealed class DiagramSeriesRichRelationalModelTests
         IGuid diagramId = new PureGuid(Guid.NewGuid());
         IString label = new PureString(id);
         IString source = new PureString(diagramId);
+        IString color = new PureString("#1A2B3C");
 
         DiagramSeriesRichRelationalModel sut = new DiagramSeriesRichRelationalModel(
             id,
             diagramId,
             label,
-            source
+            source,
+            color
         );
 
         Assert.Equal(label.TextValue, sut.Label.TextValue);
@@ -69,12 +75,14 @@ public sealed class DiagramSeriesRichRelationalModelTests
         IGuid diagramId = new PureGuid(Guid.NewGuid());
         IString label = new PureString(id);
         IString source = new PureString(diagramId);
+        IString color = new PureString("#1A2B3C");
 
         DiagramSeriesRichRelationalModel sut = new DiagramSeriesRichRelationalModel(
             id,
             diagramId,
             label,
-            source
+            source,
+            color
         );
 
         Assert.Equal(source.TextValue, sut.Source.TextValue);
@@ -87,11 +95,13 @@ public sealed class DiagramSeriesRichRelationalModelTests
         IGuid diagramId = new PureGuid(Guid.NewGuid());
         IString label = new PureString(id);
         IString source = new PureString(diagramId);
+        IString color = new PureString("#1A2B3C");
         IDiagramSeriesRichRelationalModel original = new DiagramSeriesRichRelationalModel(
             id,
             diagramId,
             label,
-            source
+            source,
+            color
         );
 
         DiagramSeriesRichRelationalModel sut = new DiagramSeriesRichRelationalModel(
@@ -108,11 +118,13 @@ public sealed class DiagramSeriesRichRelationalModelTests
         IGuid diagramId = new PureGuid(Guid.NewGuid());
         IString label = new PureString(id);
         IString source = new PureString(diagramId);
+        IString color = new PureString("#1A2B3C");
         IDiagramSeriesRichRelationalModel original = new DiagramSeriesRichRelationalModel(
             id,
             diagramId,
             label,
-            source
+            source,
+            color
         );
 
         DiagramSeriesRichRelationalModel sut = new DiagramSeriesRichRelationalModel(
@@ -129,11 +141,13 @@ public sealed class DiagramSeriesRichRelationalModelTests
         IGuid diagramId = new PureGuid(Guid.NewGuid());
         IString label = new PureString(id);
         IString source = new PureString(diagramId);
+        IString color = new PureString("#1A2B3C");
         IDiagramSeriesRichRelationalModel original = new DiagramSeriesRichRelationalModel(
             id,
             diagramId,
             label,
-            source
+            source,
+            color
         );
 
         DiagramSeriesRichRelationalModel sut = new DiagramSeriesRichRelationalModel(
@@ -150,11 +164,13 @@ public sealed class DiagramSeriesRichRelationalModelTests
         IGuid diagramId = new PureGuid(Guid.NewGuid());
         IString label = new PureString(id);
         IString source = new PureString(diagramId);
+        IString color = new PureString("#1A2B3C");
         IDiagramSeriesRichRelationalModel original = new DiagramSeriesRichRelationalModel(
             id,
             diagramId,
             label,
-            source
+            source,
+            color
         );
 
         DiagramSeriesRichRelationalModel sut = new DiagramSeriesRichRelationalModel(
@@ -162,5 +178,48 @@ public sealed class DiagramSeriesRichRelationalModelTests
         );
 
         Assert.Equal(source.TextValue, sut.Source.TextValue);
+    }
+
+    [Fact]
+    public void SetsColor()
+    {
+        IGuid id = new PureGuid(Guid.NewGuid());
+        IGuid diagramId = new PureGuid(Guid.NewGuid());
+        IString label = new PureString(id);
+        IString source = new PureString(diagramId);
+        IString color = new PureString("#1A2B3C");
+
+        DiagramSeriesRichRelationalModel sut = new DiagramSeriesRichRelationalModel(
+            id,
+            diagramId,
+            label,
+            source,
+            color
+        );
+
+        Assert.Equal(color.TextValue, sut.Color.TextValue);
+    }
+
+    [Fact]
+    public void SetsColorByCopyCtor()
+    {
+        IGuid id = new PureGuid(Guid.NewGuid());
+        IGuid diagramId = new PureGuid(Guid.NewGuid());
+        IString label = new PureString(id);
+        IString source = new PureString(diagramId);
+        IString color = new PureString("#1A2B3C");
+        IDiagramSeriesRichRelationalModel original = new DiagramSeriesRichRelationalModel(
+            id,
+            diagramId,
+            label,
+            source,
+            color
+        );
+
+        DiagramSeriesRichRelationalModel sut = new DiagramSeriesRichRelationalModel(
+            original
+        );
+
+        Assert.Equal(color.TextValue, sut.Color.TextValue);
     }
 }

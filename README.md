@@ -18,7 +18,7 @@ A "rich relational" model carries not only foreign-key identifiers but also the 
 | Type | Implements | Properties |
 |------|-----------|------------|
 | `DiagramRichRelationalModel` | `IDiagramRichRelationalModel` | `Id`, `Title`, `Description`, `TypeId`, `Type`, `Series` |
-| `DiagramSeriesRichRelationalModel` | `IDiagramSeriesRichRelationalModel` | `Id`, `DiagramId`, `Label`, `Source` |
+| `DiagramSeriesRichRelationalModel` | `IDiagramSeriesRichRelationalModel` | `Id`, `DiagramId`, `Label`, `Source`, `Color` (hex `#RRGGBB`) |
 | `DiagramTypeRichRelationalModel` | `IDiagramTypeRichRelationalModel` | `Id`, `Name` |
 
 ## Dependencies
